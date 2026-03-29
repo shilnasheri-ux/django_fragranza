@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart — Fragranza</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+</head>
+<body>
+
+<header>
+    <input type="checkbox" name="" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="{% url 'index' %}" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="#">About</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url 'cart' %}" class="fas fa-shopping-cart"></a>
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+</header>
+
+<div class="main-cart">
+
+    <!-- LEFT SIDE PRODUCTS -->
+    <div class="cart-left">
+
+        <div class="cart">
+            <h2>Cart {% if item_count %}({{ item_count }} item{{ item_count|pluralize }}){% endif %}</h2>
+        </div>
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Home ></a>
+            <a href="#">Cart</a>
+        </div>
+
+        {% if items %}
+            {% for item in items %}
+            <div class="product-card">
+                <img src="{% static item.product_image %}" alt="{{ item.product_name }}">
+
+                <div class="product-info">
+                    <h3>{{ item.product_name }}</h3>
+
+                    <div class="quantity">
+                        <button class="minus">-</button>
+                        <span class="count">{{ item.quantity }}</span>
+                        <button class="plus">+</button>
+                    </div>
+
+                    <p class="price">Rs {{ item.price }}<span>Rs {{ item.original_price }}</span><b>{{ item.discount_percent }}% off</b></p>
+
+                    <div class="buttons">
+                        <form method="POST" action="{% url 'remove_from_cart' item.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                        <button class="share">Share</button>
+                        <a href="{% url 'payment' %}" class="buy-link">
+                            <button type="button" class="buy">Buy</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Your cart is empty</h3>
+                <p>Looks like you haven't added anything yet.</p>
+                <a href="{% url 'product' %}" class="shop-now-btn">Shop Now</a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="check">
+        <h3>Check Out</h3>
+
+        <div class="row">
+            <span>Price ({{ item_count }} item{{ item_count|pluralize }})</span>
+            <span>Rs {{ total_original }}</span>
+        </div>
+        <div class="row">
+            <span>Discount</span>
+            <span>- Rs {{ total_discount }}</span>
+        </div>
+        <div class="row">
+            <span>Delivery Charge</span>
+            <span class="free">Free</span>
+        </div>
+
+        <div class="row total">
+            <span>Total Amount</span>
+            <span>Rs {{ total_price }}</span>
+        </div>
+
+        <hr>
+            <button class="checkout-btn">Proceed to Buy</button>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand"><h2>Fragranza</h2></div>
+        <div class="footer-links">
+            <h3>Pages</h3>
+            <a href="#">Home</a><a href="#">Products</a>
+            <a href="#">Gifting</a><a href="#">About</a><a href="#">Profile</a>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#">Privacy policy</a><a href="#">Terms and conditions</a>
+            <a href="#">FAQs</a><a href="#">Customer service</a>
+        </div>
+        <div class="footer-contact">
+            <p><i class="fa-regular fa-envelope"></i> trafurniture@gmail.com</p>
+            <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+            <h3>Social Media</h3>
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-youtube"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="bottom-links">
+            <a href="#">Web Accessibility</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Statement</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>© 2024 Fragranza Company. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

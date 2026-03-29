@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+</head>
+<body>
+    
+    <header>
+
+    <input type="checkbox"name="" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="#" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="#">About</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url 'cart' %}" class="fas fa-shopping-cart"></a>
+        <!-- <a href="#" class="fa-solid fa-magnifying-glass"></a> -->
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+
+</header>
+
+<div class="sug">
+    <div class="s1">
+        <h2>About Fragranza</h2>
+    </div>
+</div>
+
+<div class="breadcrumb">
+    <a href="{% url 'index' %}">Home ></a>
+    <a href="{% url 'product' %}">Products</a>
+</div>
+
+<div class="main">
+    <div class="story">
+        <div class="sa1">
+            At Fragranzia, we believe that a perfume is more than just a scent-it's a story, an art, and a science combined <br>
+            to create memories that linger. Our journey began with a vision to craft exquisite fragrances that capture the <br>
+            essence of individuality and elevate every moment into something timeless.
+        </div>
+        <div class="sa2" style="margin-top: 15px;">
+            Guided by passion and precision, we source the finest ingredients from around the world to create perfumes <br>
+            that resonate with authenticity and luxury. Each bottle is a masterpiece, meticulously crafted to deliver an <br>
+            unparalleled sensory experience.
+        </div>
+        <div class="sa3" style="margin-top: 15px;">
+            Our commitment goes beyond creating fragrances.We aim to inspire confidence,evoke emotions,and celebrate <br>
+            uniqueness through every drop we produce. Fragranzia isn’t just a brand—it’s a celebration of you, your style, <br>
+            and your moments.
+        </div>
+        <div class="sa4" style="margin-top: 15px;">
+            With a legacy built on quality, artistry, and innovation, we invite you to explore our collection and find a scent <br>that speaks your story.
+        </div>
+    </div>
+
+    <div class="perfume">
+        <img src="{% static 'images/Frame 186.png' %}" >
+    </div>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+
+</head>
+<body>
+
+
+<header>
+
+    <input type="checkbox"name="" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="#" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="#">About</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url 'cart' %}" class="fas fa-shopping-cart"></a>
+        <!-- <a href="#" class="fa-solid fa-magnifying-glass"></a> -->
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="h">
+    <a href="{% url 'index' %}">Home ></a>
+    <a href="{% url 'product' %}">Products ></a>
+    <a href="#">Kyros Eau De Perfume 100ml for Men</a>
+</div>
+
+<!-- PRODUCT SECTION WRAPPER -->
+<div class="product-section">
+
+    <div class="left-side">
+
+        <div class="perfume">
+            <img src="{% static 'images/Frame 107.png' %}">
+        </div>
+
+        <div class="purchase">
+
+            <form method="POST" action="{% url 'payment' %}">
+                {% csrf_token %}
+
+                <input type="hidden" name="product_name" value="Autograph Perfume">
+                <input type="hidden" name="price" value="899">
+
+                <button type="submit" class="purchase-btn">
+                    Purchase Now
+                </button>
+            </form>
+
+            <button class="cart-btn">Add to Cart</button>
+
+        </div>
+    </div>
+    
+    <div class="details">
+        <div class="a">
+            Autograph eau de parfum 100ml for men
+        </div>
+
+        <div class="b">Autograph</div>
+
+        <div class="c">
+            4.5
+            <i class="fa-solid fa-star" style="color:#2bca2d;"></i>
+            <div class="c1">1,000 Ratings</div>
+        </div>
+
+        <div class="d">
+            Hurry only few stocks left!
+        </div>
+
+        <div class="e">
+            <div class="e1">Rs 899</div>
+            <div class="e2"><del>Rs 2000</del></div>
+            <div class="e3">61% off</div>
+        </div>
+
+        <div class="g">
+            <div class="g1">Delivery</div>
+            <div class="g2">
+                Delivery by 28 Aug, Wednesday | Free
+                if ordered before 9:24 PM
+            </div>
+        </div>
+
+        <div class="h1">
+            <div class="h2">Description</div>
+            <div class="h3">
+                This fragrance exudes a confident and enigmatic personality. Its composition <br>
+                features a top note of lemon and mandarin with a twist of apple that enhances <br> 
+                the freshness. The heart reveals awarm blend of high-grade lavender and a hint <br>
+                of cinnamon, beautifully wrapped in patchouli, musk, and vanilla to ensure a <br>
+                powerful and flowing scent 
+            </div>
+        </div>
+
+        <div class="i1">
+            <div class="i2">
+                Available Offers
+            </div>
+            
+            <div class="i3">
+                <i class="fa-solid fa-tag"></i>
+                Buy two of the same product and get a third one free <br>
+                <i class="fa-solid fa-tag"></i>
+                Enjoy free standard shipping on orders exceeding ₹1,399 <br>
+                <i class="fa-solid fa-tag"></i>
+                Receive a free tool case with the <br>purchase of any perfume over ₹2,000
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="sug">
+    <div class="s1">
+        <h2>Offers Zone</h2>
+    </div>
+
+    <div class="s2">
+        <button>&lt;</button>
+        <button>&gt;</button>
+    </div>
+</div>
+
+<div class="products-wrapper">
+    <div class="products">
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (9).png' %}">
+            <a href="payment.html" class="btn-cart">Add to Cart</a>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (11).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>        
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (7).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>        
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (10).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (12).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>        
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+            <h2>Fragranza</h2>
+        </div>
+
+        <div class="footer-links">
+            <h3>Pages</h3>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Gifting</a>
+            <a href="#">About</a>
+            <a href="#">Profile</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#">Privacy policy</a>
+            <a href="#">Terms and conditions</a>
+            <a href="#">FAQs</a>
+            <a href="#">Customer service</a>
+        </div>
+
+        <div class="footer-contact">
+            <p><i class="fa-regular fa-envelope"></i> trafurniture@gmail.com</p>
+            <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+
+            <h3>Social Media</h3>
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-youtube"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="bottom-links">
+            <a href="#">Web Accessibility</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Statement</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>© 2024 Fragranza Company. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+</body>
+</html>

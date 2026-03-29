@@ -1,0 +1,266 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+</head>
+<body>
+
+
+<header>
+
+    <input type="checkbox"name="" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="#" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="{% url 'about' %}">About</a>
+    </nav>    
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url "cart" %}" class="fas fa-shopping-cart"></a>
+        <!-- <a href="#" class="fa-solid fa-magnifying-glass"></a> -->
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+
+</header>
+
+<section class="home" id="home">
+    
+    <div class="content">
+        <h3>ENJOY FESTIVE DISCOUNTS! FREE SHIPPING ABOVE 999!</h3>
+    </div>
+</section>
+
+<div class="slider">
+    <div class="slide-track">
+
+        <div class="slide"><img src="{% static 'images/Frame 5.png' %}"></div>
+        <div class="slide"><img src="{% static 'images/Frame 191.png' %}"></div>
+
+        <!-- DUPLICATE -->
+        <div class="slide"><img src="{% static 'images/Frame 5.png' %}"></div>
+        <div class="slide"><img src="{% static 'images/Frame 191.png' %}"></div>
+
+    </div>
+</div>
+
+<div class="four">
+    <img src="{% static 'images/Frame 10.png' %}" >
+    <img src="{% static 'images/Frame 11.png' %}" >
+    <img src="{% static 'images/Frame 12.png' %}" >
+</div>
+
+<div class="fifth">
+
+    <div class="feature">
+        <div class="icon">
+            <i class="fa-regular fa-truck"></i>
+        </div>
+        <h3>Fast and Reliable Delivery</h3>
+        <p>Get your orders delivered on time, every time</p>
+    </div>
+
+    <div class="feature">
+        <div class="icon">
+            <img src="{% static 'images/payment.png' %}" alt="">
+        </div>
+        <h3>Secure Payments</h3>
+        <p>Shop with confidence using our encrypted payment gateways</p>
+    </div>
+
+    <div class="feature">
+        <div class="icon">
+            <img src="{% static 'images/service.png' %}" alt="">
+        </div>
+        <h3>24/7 Customer Support</h3>
+        <p>We're here to assist you anytime, anywhere</p>
+    </div>
+
+</div>
+
+<div class="sug">
+    <div class="s1">
+        <h2>Featured <span>Collection</span></h2>
+    </div>
+
+    <div class="s2">
+        <button>&lt;</button>
+        <button>&gt;</button>
+    </div>
+</div>
+
+<div class="products-wrapper">
+    <div class="products">
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (12).png' %}">
+            <a href="{% url 'purchase' %}" class="btn-cart">Add to Cart</a>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (11).png' %}">
+            <a href="{% url 'product' %}" class="btn-cart">Add To Cart</a>        
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (10).png' %}">
+            <a href="{% url 'product' %}" class="btn-cart">Add To Cart</a>        
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (9).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (7).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>        
+        </div>
+    </div>
+    <div class="wr">
+        "It's an art. A craft. A science. At Fragranza, we're in <br>
+        the business of creating memories that last forever <br>
+        through our fragrances."
+    </div>
+</div>
+
+<div class="limited">
+    <img src="{% static 'images/Frame 40.png' %}">
+    <img src="{% static 'images/Frame 41.png' %}">
+    <img src="{% static 'images/Frame 39.png' %}">
+</div>
+
+<div class="ex">
+    <div class="ex1">
+        Explore <span>Categories</span>
+    </div>
+    <div class="ex2">
+        <button class="see-btn">See all</button>
+    </div>
+</div>
+
+<div class="perfume2">
+    <img src="{% static 'images/Frame 47.png' %}">
+    <img src="{% static 'images/Frame 48.png' %}">
+    <img src="{% static 'images/Frame 49.png' %}">
+    <img src="{% static 'images/Frame 50.png' %}">
+    <img src="{% static 'images/Frame 51.png' %}">
+</div>
+
+<div class="sug">
+    <div class="s1">
+        <h2>Offers Zone</h2>
+    </div>
+
+    <div class="s2">
+        <button>&lt;</button>
+        <button>&gt;</button>
+    </div>
+</div>
+
+<div class="products-wrapper">
+    <div class="products">
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (9).png' %}">
+            <a href="#" class="btn-cart">Add to Cart</a>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (11).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>        
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (7).png' %}">
+            <a href="#" class="btn-cart">Add To Cart</a>        
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (10).png' %}">
+            <a href="" class="btn-cart">Add To Cart</a>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (12).png' %}">
+            <a href="" class="btn-cart">Add To Cart</a>        
+        </div>
+    </div>
+</div>
+
+<div class="last">
+    <img src="{% static 'images/Frame 33.png' %}" alt="Promotional Banner">
+</div>
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+            <h2>Fragranza</h2>
+        </div>
+
+        <div class="footer-links">
+            <h3>Pages</h3>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Gifting</a>
+            <a href="#">About</a>
+            <a href="#">Profile</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#">Privacy policy</a>
+            <a href="#">Terms and conditions</a>
+            <a href="#">FAQs</a>
+            <a href="#">Customer service</a>
+        </div>
+
+        <div class="footer-contact">
+            <p><i class="fa-regular fa-envelope"></i> trafurniture@gmail.com</p>
+            <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+
+            <h3>Social Media</h3>
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-youtube"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="bottom-links">
+            <a href="#">Web Accessibility</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Statement</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>© 2024 Fragranza Company. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+</body>
+</html>

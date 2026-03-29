@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+
+</head>
+<body>
+    <div class="main">
+        <div class="a">
+            <img src="{% static 'images/Frame 184 (1).png' %}">
+        </div>
+        <div class="main2">
+            <div class="btn">
+                <button class="google">
+                <img src="{% static 'images/google-logo.png' %}" alt="Google">
+                Google
+                </button>
+                <button class="facebook">
+                <img src="{% static 'images/Facebook copy.png' %}" alt="Facebook">
+                Facebook
+                </button>
+        </div>
+        <div class="line">
+            <hr>
+            <div class="email">
+                Or sign up with email
+            </div>
+            <hr>
+        </div>
+        <form method="POST">
+        {% csrf_token %}
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}            
+            <div class="name">
+                <div class="input-box">
+                    <i class="fa-regular fa-circle-user"></i>      
+                    <input type="text" name="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Enter your E-mail" required>
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="checkDefault">
+                    <label for="checkDefault">
+                        Agree with <a href="#">terms & conditions</a>
+                    </label>
+                </div>
+                <div class="login">
+                    <button type="submit" class="btn-link">Sign up</button>
+                </div>
+                <div class="signup">
+                    <p> Already have an account?
+                    <a href="{% url 'login' %}" class="link-underline-primary">sign in</a>
+                    </p>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

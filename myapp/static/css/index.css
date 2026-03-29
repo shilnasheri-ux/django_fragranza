@@ -1,0 +1,654 @@
+:root{
+    --blue:#083c5a
+}
+
+*{
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: .2s linear;
+}
+
+html{
+    font-size: 60.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+section{
+    padding: 2rem;
+    align-items: center;
+    background-color: #165a81;
+    font-size: 13px;
+    color: #fff;
+    font-family: serif;
+    background-size: cover;
+    background-position: center;
+}
+
+.home{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 70px;
+}
+
+header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background-color: #fff;
+    padding: 2rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+header .logo{
+    font-size: 3rem;
+    color: var(--blue);
+    font-weight: bolder;
+}
+
+header .logo span{
+    font-size: 1rem;
+    color: #333;
+}
+
+header .navbar a{
+    font-size: 2rem;
+    padding: 0 1.5rem;
+    color: #666;
+}
+
+header .navbar a:hover{
+    color: var(--blue);
+}
+
+.search-container{
+    position: relative;
+    background-color: #f4f4f4;
+}
+
+.search-container input{
+    width: 150px;
+    font-size: 12px;
+    padding: 5px 20px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.search-container input:focus{
+    width: 170px;
+}
+
+.search-container i{
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+header .icons a{
+    font-size: 2.5rem;
+    color: #333;
+    margin-left: 1.5rem;
+}
+
+header .icons a:hover{
+    color: var(--blue);
+}
+
+header #toggler{
+    display: none;
+}
+
+header .fa-bars{
+    font-size: 3rem;
+    color: #333;
+    border-radius: .5rem;
+    padding: .5rem 1.5rem;
+    cursor: pointer;
+    border: .1rem solid rgba(0,0,0,.3);
+    display: none;
+}
+
+.slider{
+    overflow: hidden;
+    width: 100%;
+    margin-top: 20px;
+    padding: 0 40px;
+}
+
+.slide-track{
+    display: flex;
+    gap: 50px;
+    animation: slide 16s infinite;
+}
+
+.slide{
+    min-width: 100%;
+}
+
+.slide img{
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@keyframes slide{
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(0); }
+    25%  { transform: translateX(calc(-100% - 50px)); }
+    45%  { transform: translateX(calc(-100% - 50px)); }
+    50%  { transform: translateX(calc(-200% - 100px)); }
+    70%  { transform: translateX(calc(-200% - 100px)); }
+    75%  { transform: translateX(calc(-300% - 150px)); }
+    95%  { transform: translateX(calc(-300% - 150px)); }
+    100% { transform: translateX(0); }
+}
+
+.four{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 50px auto;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.four img{
+    width: 100%;
+    max-width: 403px;
+    height: 235px;
+    object-fit: cover;
+}
+
+.fifth{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: white;
+    border: 2px solid #cac5c5;
+    border-radius: 10px;
+    max-width: 1250px;
+    margin: 60px auto;
+    padding: 20px 20px;
+    flex-wrap: wrap;
+}
+
+.feature{
+    text-align: center;
+    max-width: 300px;
+}
+
+.icon{
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.icon img{
+    width: 60px;
+}
+
+.feature h3{
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature p{
+    font-size: 14px;
+    color: #555;
+}
+
+.sug{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 70px auto 0;
+    padding: 0 20px;
+}
+
+.s1 h2{
+    font-size: 23px;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+.s1 span{
+    color: #003366;
+}
+
+.s2 button{
+    border-radius: 15px;
+    border: 1px solid #afadad;
+    background-color: white;
+    font-weight: bold;
+    font-size: large;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+.products-wrapper{
+    max-width: 1200px;
+    margin: 50px auto;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 0 20px;
+}
+
+.products-wrapper::-webkit-scrollbar{
+    height: 8px;
+}
+
+.products{
+    display: flex;
+    gap: 40px;
+}
+
+.card{
+    min-width: 280px;
+    max-width: 280px;
+    flex: 0 0 auto;
+    text-align: center;
+}
+
+.card img{
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.btn-cart{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 83px;
+    background-color: #083c5a;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: center;
+}
+
+.btn-cart:hover{
+    background-color: #062c44;
+}
+
+.wr{
+    margin: 100px auto;
+    font-size: 22px;
+    font-weight: 500;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    max-width: 900px;
+    line-height: 1.6;
+    color: #252424;
+    text-transform: none;
+}
+
+.limited{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 40px auto 100px;
+    padding: 0 20px;
+}
+
+.limited img{
+    height: 480px;
+    width: auto;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+
+.limited img:hover{
+    transform: scale(1.1);
+}
+
+.ex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 60px auto 30px;
+    padding: 0 20px;
+}
+
+.ex1{
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.ex1 span{
+    color: #003366;
+}
+
+.see-btn{
+    background: none;
+    border: none;
+    text-decoration: underline;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.perfume2{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.perfume2 img{
+    width: 210px;
+    height: 240px;
+    border-radius: 10px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.perfume2 img:hover{
+    transform: scale(1.05);
+}
+
+.last{
+    margin: 35px auto 0;
+    max-width: 1210px;
+    padding: 0 20px;
+}
+
+.last img{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.footer{
+    background-color: #7fa3a8;
+    color: #000;
+    margin-top: 80px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-top{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    padding: 60px 90px;
+    gap: 40px;
+}
+
+.footer-brand h2{
+    font-size: 48px;
+    color: #06364a;
+    margin-top: 50px;
+}
+
+.footer-links h3,
+.footer-contact h3{
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-links a{
+    display: block;
+    margin-bottom: 12px;
+    color: #000;
+    font-size: 14px;
+}
+
+.footer-contact p{
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-contact i{
+    margin-right: 10px;
+}
+
+.social-icons{
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.footer-bottom{
+    border-top: 1px solid rgba(0,0,0,0.3);
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+@media (max-width: 991px) {
+
+    html { 
+        font-size: 55%; 
+    }
+
+    header { 
+        padding: 2rem 4%; 
+    }
+
+    .slide img { 
+        height: 300px; 
+    }
+
+    .fifth { 
+        gap: 30px; padding: 30px 20px; 
+    }
+    .feature { 
+        max-width: 250px; 
+    }
+
+    .card { 
+        min-width: 240px; 
+        max-width: 240px; 
+    }
+    .btn-cart { 
+        padding: 10px 60px; 
+    }
+
+    .limited img { 
+        height: 360px; 
+    }
+
+    .perfume2 img { 
+        width: 180px; 
+        height: 210px; 
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        padding: 40px 40px;
+        gap: 30px;
+    }
+    .footer-brand h2 { font-size: 36px; margin-top: 0; }
+    .footer-bottom {
+        padding: 20px 40px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Hamburger menu */
+    header .fa-bars { display: block; }
+
+    header .navbar {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #eee;
+        border-top: .1rem solid rgba(0,0,0,.1);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+
+    header #toggler:checked ~ .navbar {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    header .navbar a {
+        margin: 1.5rem;
+        padding: 1.5rem;
+        background: #fff;
+        border: .1rem solid rgba(0,0,0,.1);
+        display: block;
+    }
+
+    .search-container { display: none; }
+
+    .slider { padding: 0 15px; }
+    .slide img { height: 220px; }
+
+    .four {
+        flex-direction: column;
+        align-items: center;
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+    .four img { max-width: 100%; height: 200px; }
+
+    .fifth {
+        flex-direction: column;
+        align-items: center;
+        margin: 40px 20px;
+        gap: 30px;
+        padding: 30px 20px;
+    }
+    .feature { max-width: 100%; }
+
+    .sug { margin: 40px 20px 0; padding: 0; }
+    .s1 h2 { font-size: 18px; }
+
+    .products-wrapper { margin: 30px 20px; padding: 0; }
+    .card { min-width: 220px; max-width: 220px; }
+    .card img { height: 280px; }
+    .btn-cart { padding: 10px 40px; font-size: 13px; }
+
+    .wr { font-size: 16px; margin: 50px 20px; padding: 0 10px; }
+
+    .limited {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 30px 20px 60px;
+        padding: 0;
+        gap: 15px;
+    }
+    .limited img { height: 280px; width: auto; max-width: 100%; }
+
+    .ex { margin: 40px 20px 20px; padding: 0; }
+    .ex1 { font-size: 22px; }
+
+    .perfume2 { margin: 0 20px 50px; padding: 0; gap: 15px; }
+    .perfume2 img { width: 140px; height: 170px; }
+
+    .last { margin: 20px 20px 0; padding: 0; }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        padding: 30px 25px;
+        gap: 25px;
+    }
+    .footer-brand h2 { font-size: 32px; }
+    .footer-bottom {
+        padding: 20px 25px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    .bottom-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    html { font-size: 50%; }
+
+    header { padding: 1.5rem 4%; }
+    header .icons a { margin-left: 1rem; font-size: 2rem; }
+
+    .slide img { height: 160px; border-radius: 6px; }
+
+    .four { gap: 15px; margin: 20px auto; padding: 0 15px; }
+    .four img { height: 160px; }
+
+    .fifth { margin: 25px 15px; padding: 20px 15px; gap: 20px; }
+    .feature h3 { font-size: 16px; }
+    .feature p { font-size: 13px; }
+    .icon { font-size: 32px; }
+
+    .products-wrapper { margin: 20px 15px; }
+    .products { gap: 20px; }
+    .card { min-width: 200px; max-width: 200px; }
+    .card img { height: 240px; }
+    .btn-cart { padding: 10px 30px; font-size: 12px; }
+
+    .sug { margin: 30px 15px 0; }
+    .s1 h2 { font-size: 16px; }
+    .s2 button { font-size: 14px; padding: 4px 10px; }
+
+    .wr { font-size: 14px; margin: 30px 15px; }
+
+
+    .limited {
+        flex-direction: column;
+        align-items: center;
+        margin: 20px 15px 40px;
+        gap: 15px;
+    }
+    .limited img { height: auto; width: 100%; max-width: 340px; }
+
+    .ex { margin: 30px 15px 15px; }
+    .ex1 { font-size: 18px; }
+    .see-btn { font-size: 14px; }
+
+
+    .perfume2 { margin: 0 15px 40px; gap: 12px; }
+    .perfume2 img { width: calc(50% - 6px); height: 140px; }
+
+    .last { margin: 15px 15px 0; }
+
+    .footer { margin-top: 50px; }
+    .footer-top { padding: 25px 15px; gap: 20px; }
+    .footer-brand h2 { font-size: 28px; }
+    .footer-links h3, .footer-contact h3 { font-size: 17px; }
+    .footer-contact p { font-size: 14px; }
+    .social-icons { font-size: 18px; }
+    .footer-bottom { padding: 15px; font-size: 12px; }
+}
+
+
+@media (max-width: 360px) {
+
+    header .logo { font-size: 2.4rem; }
+    header .icons a { font-size: 1.8rem; }
+
+    .perfume2 img { width: 100%; height: 150px; }
+
+    .card { min-width: 180px; max-width: 180px; }
+    .card img { height: 210px; }
+    .btn-cart { padding: 10px 20px; }
+}

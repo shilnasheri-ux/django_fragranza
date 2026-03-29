@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — Fragranza</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/product.css' %}">
+</head>
+<body>
+
+<header>
+    <input type="checkbox" name="" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="{% url 'index' %}" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="#">About</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url 'cart' %}" class="fas fa-shopping-cart"></a>
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+</header>
+
+<section class="home" id="home">
+    <div class="content">
+        <h3>ENJOY FESTIVE DISCOUNTS! FREE SHIPPING ABOVE 999!</h3>
+    </div>
+</section>
+
+<div class="all">
+    <div class="allpro">All Products</div>
+    <div class="menu1">
+        <span>Sort By:</span>
+        <a href="#">Relevance</a>
+        <a href="#">Newest First</a>
+        <a href="#">Popularity</a>
+        <a href="#">Price--Low to High</a>
+        <a href="#">Price--High to Low</a>
+    </div>
+    <div class="filter">
+        <input type="text" placeholder="Filter">
+        <i class="fa-solid fa-sliders"></i>
+    </div>
+</div>
+
+<div class="breadcrumb">
+    <a href="{% url 'index' %}">Home ></a>
+    <a href="{% url 'product' %}">Products</a>
+</div>
+
+<div class="products-wrapper">
+    <div class="products">
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26.png' %}" alt="Autograph Noir">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Autograph Noir EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26.png">
+                <input type="hidden" name="price"value="899">
+                <input type="hidden" name="original_price" value="2000">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (2).png' %}" alt="Aqua Fresh EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Aqua Fresh EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (2).png">
+                <input type="hidden" name="price" value="899">
+                <input type="hidden" name="original_price" value="1800">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (3).png' %}" alt="Oud Royale EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Oud Royale EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (3).png">
+                <input type="hidden" name="price"value="1000">
+                <input type="hidden" name="original_price" value="1200">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div class="products-wrapper">
+    <div class="products">
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (4).png' %}" alt="Rose Bloom EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name" value="Rose Bloom EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (4).png">
+                <input type="hidden" name="price"value="999">
+                <input type="hidden" name="original_price" value="2200">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (5).png' %}" alt="Cedar Wood EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Cedar Wood EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (5).png">
+                <input type="hidden" name="price"value="899">
+                <input type="hidden" name="original_price" value="1900">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (6).png' %}" alt="Citrus Burst EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Citrus Burst EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (6).png">
+                <input type="hidden" name="price"value="749">
+                <input type="hidden" name="original_price" value="1700">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div class="products-wrapper">
+    <div class="products">
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (7).png' %}" alt="Midnight Musk EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Midnight Musk EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (7).png">
+                <input type="hidden" name="price"value="1099">
+                <input type="hidden" name="original_price" value="2300">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (8).png' %}" alt="Vanilla Dream EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Vanilla Dream EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (8).png">
+                <input type="hidden" name="price"value="899">
+                <input type="hidden" name="original_price" value="1950">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/Frame 26 (9).png' %}" alt="Saffron Elixir EDP">
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_name"value="Saffron Elixir EDP 100ml">
+                <input type="hidden" name="product_image"value="images/Frame 26 (9).png">
+                <input type="hidden" name="price"value="1499">
+                <input type="hidden" name="original_price" value="2800">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div class="load">
+    <button class="load-btn">Load More</button>
+</div>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand"><h2>Fragranza</h2></div>
+        <div class="footer-links">
+            <h3>Pages</h3>
+            <a href="#">Home</a><a href="#">Products</a>
+            <a href="#">Gifting</a><a href="#">About</a><a href="#">Profile</a>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#">Privacy policy</a><a href="#">Terms and conditions</a>
+            <a href="#">FAQs</a><a href="#">Customer service</a>
+        </div>
+        <div class="footer-contact">
+            <p><i class="fa-regular fa-envelope"></i> trafurniture@gmail.com</p>
+            <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+            <h3>Social Media</h3>
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-youtube"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="bottom-links">
+            <a href="#">Web Accessibility</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Statement</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>© 2024 Fragranza Company. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/success.css' %}">
+
+</head>
+
+<body>
+
+<header>
+    <input type="checkbox" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="#" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="#">About</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url 'cart' %}" class="fas fa-shopping-cart"></a>
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+</header>
+
+<div class="main-cart">
+    
+    <div class="left-section">
+
+        <div class="product-card">
+            <img src="{% static 'images/Frame 133.png' %}" alt="Perfume">
+
+            <div class="product-info">
+                <h2>Autograph eau de parfum 100ml for men</h2>
+                <h5>Autograph <span>4.5</span>
+                    <i class="fa-solid fa-star star"></i>
+                </h5>
+                <div class="quantity">
+                    <button class="minus">-</button>
+                    <span class="count">1</span>
+                    <button class="plus">+</button>
+                </div>
+                <div class="price">
+                    Rs 899 <span>Rs 2000</span> <b>61% off</b>
+                </div>
+                <div class="delivery">
+                    Delivery by August 29, Free delivery
+                    <span>7 day return policy</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="personal-box">
+            <p>Personal Details</p>
+            <button>Add address +</button>
+            <button>Home</button>
+            <button>Office</button>
+        </div>
+
+        <div class="address">
+            Address
+        </div>
+        <div class="address-section">
+            <div class="edit">Edit</div>
+            <h3>Rohan Jaison</h3>
+            <p>Apartment No. 104, Emerald Heights Opposite Lulu Mall Edappally, <br>Kochi Kerala 682024 </p>
+            <h4>+91 9876543210</h4>
+        </div>
+
+    </div>  
+    
+    <div class="right-section">
+
+        <div class="price-box">
+            <h3>Price Details</h3>
+
+            <div class="row">
+                <span>Price (1 item)</span>
+                <span>Rs 899 <del>Rs 2000</del></span>
+            </div>
+            <div class="row">
+                <span>Discount (61%)</span>
+                <span>- Rs 1101</span>
+            </div>
+
+            <div class="row">
+                <span>Delivery Charge</span>
+                <p>Free Delivery</p>
+            </div>
+
+            <hr>
+
+            <div class="row total">
+                <span>Total Amount</span>
+                <span>Rs 899</span>
+            </div>
+        </div>
+
+        <div class="payment-box">
+            
+            <h4>Payment Methods</h4>
+            <form action="{% url 'payment' %}" method="post">
+            {% csrf_token %}
+            <div class="pay-row">
+                <img src="{% static 'images/image.png' %}">
+                <p>Google Pay</p>
+                <input type="radio" name="pay" value="gpay" required>
+            </div>
+
+            <div class="pay-row">
+                <img src="{% static 'images/Screenshot 2025-09-30 204052.png' %}">
+                <p>Cash on delivery (cash/UPI)</p>
+                <input type="radio" name="pay" value="cod" required>
+            </div>
+
+            <div class="pay-row">
+                <img src="{% static 'images/upi.webp' %}">
+                <p>Paytm / PhonePe / Amazon Pay</p>
+                <input type="radio" name="pay" value="upi" required>
+            </div>
+
+            <div class="pay-row">
+                <img src="{% static 'images/image copy.png' %}">
+                <p>Credit / Debit Card</p>
+                <input type="radio" name="pay" value="card" required>
+            </div>
+
+            <div class="pay-row">
+                <img src="{% static 'images/image copy 2.png' %}">
+                <p>Net Banking</p>
+                <input type="radio" name="pay" value="netbanking" required>
+            </div>
+
+            <button class="pay-btn">Pay Now</button>
+        </form>
+        </div>
+    </div>
+    <div class="overlay">
+        <div class="popup">
+            <div class="tick"></div>
+            <h2>Thank You for Ordering!</h2>
+            <p>Your order has been successfully placed.<br>We’re preparing it for shipment</p>
+            <div class="btns">
+                <a href="{% url 'index' %}" class="btn home">Back to Home</a>
+                <a href="{% url 'track' %}" class="btn track">Track Order</a>
+            </div>        
+        </div>
+    </div>
+
+</div>
+
+
+</body>
+</html>

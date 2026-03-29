@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Order</title>
+
+    <link rel="stylesheet" href="{% static 'css/track.css' %}">
+</head>
+<body>
+
+<div class="track-container">
+
+    <h2>Track Your Order</h2>
+
+    {% if order %}
+    <div class="order-box">
+        <p><strong>Product:</strong> {{ order.product_name }}</p>
+        <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+        <p><strong>Estimated Delivery:</strong> {{ delivery_date }}</p>
+    </div>
+    {% else %}
+        <p>No orders found</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

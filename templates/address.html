@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Address</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+    <style>
+        .address-form-page {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .address-form-page h2 {
+            font-size: 22px;
+            font-family: sans-serif;
+            margin-bottom: 25px;
+            color: #083c5a;
+        }
+        .address-form-page .breadcrumb {
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+        .address-form-page .breadcrumb a {
+            color: #083c5a;
+            text-decoration: none;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input,
+        .form-group textarea {
+            padding: 11px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #083c5a;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .save-btn {
+            width: 100%;
+            padding: 13px;
+            background: #083c5a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .save-btn:hover { opacity: .9; }
+        .cancel-link {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+            color: #555;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .address-form-page { margin: 20px auto; }
+            .address-form-page h2 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <input type="checkbox" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <a href="#" class="logo">FRAGRANZA</a>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'product' %}">Products</a>
+        <a href="#">Gifting</a>
+        <a href="#">About</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="search here">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icons">
+        <a href="#" class="fas fa-heart"></a>
+        <a href="{% url 'cart' %}" class="fas fa-shopping-cart"></a>
+        <a href="#" class="fa-regular fa-bell"></a>
+    </div>
+</header>
+
+<div class="address-form-page">
+
+    <div class="breadcrumb">
+        <a href="{% url 'index' %}">Home</a> &gt;
+        <a href="{% url 'payment' %}">Payment</a> &gt;
+        <span>{% if order %}Edit{% else %}Add{% endif %} Address</span>
+    </div>
+
+    <h2>{% if order %}Edit Address{% else %}Add New Address{% endif %}</h2>
+
+    <form method="POST" action="{% url 'add_address' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="customer_name">Full Name</label>
+            <input
+                type="text"
+                id="customer_name"
+                name="customer_name"
+                placeholder="Enter your full name"
+                value="{{ order.customer_name|default:'' }}"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Delivery Address</label>
+            <textarea
+                id="address"
+                name="address"
+                placeholder="Flat / House No., Street, Area, City, State, PIN"
+                required>{{ order.address|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+91 XXXXX XXXXX"
+                value="{{ order.phone|default:'' }}"
+                required>
+        </div>
+
+        <button type="submit" class="save-btn">
+            {% if order %}Update Address{% else %}Save Address{% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'payment' %}" class="cancel-link">Cancel &amp; go back</a>
+</div>
+
+</body>
+</html>
