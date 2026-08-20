@@ -5,9 +5,9 @@ from .models import Order, CartItem
 
 def signup(request):
     if request.method == "POST":
-        username         = request.POST.get('username')
-        email            = request.POST.get('email')
-        password         = request.POST.get('password')
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
 
         if password != confirm_password:
@@ -19,7 +19,6 @@ def signup(request):
         return redirect('login')
 
     return render(request, 'signup.html')
-
 
 def login_view(request):
     if request.method == "POST":
